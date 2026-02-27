@@ -1,0 +1,230 @@
+<Page x:Class="CadastroClientes.Views.Pages.DashboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Início"
+      Background="{StaticResource BackgroundBrush}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="40,36">
+
+            <!-- Saudação -->
+            <TextBlock x:Name="TxtSaudacao"
+                       Style="{StaticResource TxtTituloPagina}"
+                       Margin="0,0,0,6"/>
+            <TextBlock x:Name="TxtData"
+                       FontSize="17"
+                       Foreground="{StaticResource TextMutedBrush}"
+                       FontFamily="{StaticResource MainFont}"
+                       Margin="0,0,0,36"/>
+
+            <!-- Cards de estatísticas -->
+            <Grid Margin="0,0,0,40">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Card Total -->
+                <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <Border Width="52" Height="52" CornerRadius="12"
+                                    Background="{StaticResource PrimaryUltraLightBrush}"
+                                    Margin="0,0,16,0">
+                                <TextBlock Text="👥" FontSize="26"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Total de Clientes"
+                                           FontSize="13"
+                                           Foreground="{StaticResource TextMutedBrush}"
+                                           FontFamily="{StaticResource MainFont}"/>
+                                <TextBlock x:Name="TxtTotalClientes" Text="—"
+                                           FontSize="32" FontWeight="Bold"
+                                           Foreground="{StaticResource PrimaryBrush}"
+                                           FontFamily="{StaticResource MainFont}"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <TextBlock Text="cadastrados no sistema"
+                                   FontSize="13" Foreground="{StaticResource TextMutedBrush}"
+                                   FontFamily="{StaticResource MainFont}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Card Cadastros Hoje -->
+                <Border Grid.Column="1" Style="{StaticResource Card}" Margin="6,0,6,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <Border Width="52" Height="52" CornerRadius="12"
+                                    Background="{StaticResource SuccessLightBrush}"
+                                    Margin="0,0,16,0">
+                                <TextBlock Text="✅" FontSize="26"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Cadastrados Hoje"
+                                           FontSize="13"
+                                           Foreground="{StaticResource TextMutedBrush}"
+                                           FontFamily="{StaticResource MainFont}"/>
+                                <TextBlock x:Name="TxtCadastradosHoje" Text="—"
+                                           FontSize="32" FontWeight="Bold"
+                                           Foreground="{StaticResource SuccessBrush}"
+                                           FontFamily="{StaticResource MainFont}"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <TextBlock Text="novos clientes hoje"
+                                   FontSize="13" Foreground="{StaticResource TextMutedBrush}"
+                                   FontFamily="{StaticResource MainFont}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Card Aniversariantes -->
+                <Border Grid.Column="2" Style="{StaticResource Card}" Margin="12,0,0,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <Border Width="52" Height="52" CornerRadius="12"
+                                    Background="{StaticResource WarningLightBrush}"
+                                    Margin="0,0,16,0">
+                                <TextBlock Text="🎂" FontSize="26"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Aniversariantes"
+                                           FontSize="13"
+                                           Foreground="{StaticResource TextMutedBrush}"
+                                           FontFamily="{StaticResource MainFont}"/>
+                                <TextBlock x:Name="TxtAniversariantes" Text="—"
+                                           FontSize="32" FontWeight="Bold"
+                                           Foreground="{StaticResource WarningBrush}"
+                                           FontFamily="{StaticResource MainFont}"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <TextBlock Text="nos próximos 7 dias"
+                                   FontSize="13" Foreground="{StaticResource TextMutedBrush}"
+                                   FontFamily="{StaticResource MainFont}"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Aniversariantes deste mês -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="280"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Lista de aniversariantes do mês -->
+                <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,16,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                            <TextBlock Text="🎂" FontSize="22" Margin="0,0,12,0"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock x:Name="TxtTituloAniv"
+                                       Text="Aniversariantes do Mês"
+                                       Style="{StaticResource TxtTituloSecao}"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Lista -->
+                        <ListView x:Name="ListAniversariantes"
+                                  BorderThickness="0"
+                                  Background="Transparent"
+                                  MaxHeight="320"
+                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListView.ItemContainerStyle>
+                                <Style TargetType="ListViewItem">
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                    <Setter Property="Padding" Value="0,6"/>
+                                    <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                    <Setter Property="BorderBrush" Value="{StaticResource BorderLightBrush}"/>
+                                    <Setter Property="Background" Value="Transparent"/>
+                                </Style>
+                            </ListView.ItemContainerStyle>
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="52"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Dia do aniversário -->
+                                        <Border Grid.Column="0" Width="42" Height="42"
+                                                Background="{StaticResource WarningLightBrush}"
+                                                CornerRadius="8">
+                                            <TextBlock Text="{Binding DataNascimento,
+                                                       StringFormat=\{0:dd\}}"
+                                                       FontSize="16" FontWeight="Bold"
+                                                       Foreground="{StaticResource WarningBrush}"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"
+                                                       FontFamily="{StaticResource MainFont}"/>
+                                        </Border>
+
+                                        <!-- Nome -->
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center"
+                                                    Margin="12,0">
+                                            <TextBlock Text="{Binding Nome}"
+                                                       FontSize="16" FontWeight="SemiBold"
+                                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                                       FontFamily="{StaticResource MainFont}"/>
+                                            <TextBlock Text="{Binding Cidade}"
+                                                       FontSize="13"
+                                                       Foreground="{StaticResource TextMutedBrush}"
+                                                       FontFamily="{StaticResource MainFont}"/>
+                                        </StackPanel>
+
+                                        <!-- Celular -->
+                                        <TextBlock Grid.Column="2"
+                                                   Text="{Binding Celular}"
+                                                   FontSize="14"
+                                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                                   FontFamily="{StaticResource MainFont}"
+                                                   VerticalAlignment="Center"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+
+                        <!-- Sem aniversariantes -->
+                        <TextBlock x:Name="TxtSemAniversariantes"
+                                   Text="Nenhum aniversariante este mês."
+                                   Foreground="{StaticResource TextMutedBrush}"
+                                   FontSize="15" FontFamily="{StaticResource MainFont}"
+                                   HorizontalAlignment="Center" Margin="0,20"
+                                   Visibility="Collapsed"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Ações rápidas -->
+                <Border Grid.Column="1" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Ações Rápidas"
+                                   Style="{StaticResource TxtTituloSecao}"
+                                   Margin="0,0,0,20"/>
+
+                        <Button Content="➕  Novo Cliente"
+                                Style="{StaticResource BtnPrimary}"
+                                HorizontalAlignment="Stretch"
+                                Margin="0,0,0,12"
+                                Click="BtnNovoCliente_Click"/>
+
+                        <Button Content="🔍  Buscar Cliente"
+                                Style="{StaticResource BtnOutline}"
+                                HorizontalAlignment="Stretch"
+                                Margin="0,0,0,12"
+                                Click="BtnBuscarCliente_Click"/>
+
+                        <Button Content="💾  Fazer Backup"
+                                Style="{StaticResource BtnSecondary}"
+                                HorizontalAlignment="Stretch"
+                                Click="BtnBackup_Click"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

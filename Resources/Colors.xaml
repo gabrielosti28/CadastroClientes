@@ -1,0 +1,85 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ===== PALETA PRINCIPAL ===== -->
+    <!-- Azul profundo - cor primária -->
+    <Color x:Key="PrimaryColor">#1A3A6B</Color>
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}"/>
+
+    <!-- Azul médio - hover/active -->
+    <Color x:Key="PrimaryLightColor">#2563EB</Color>
+    <SolidColorBrush x:Key="PrimaryLightBrush" Color="{StaticResource PrimaryLightColor}"/>
+
+    <!-- Azul muito claro - backgrounds suaves -->
+    <Color x:Key="PrimaryUltraLightColor">#EFF6FF</Color>
+    <SolidColorBrush x:Key="PrimaryUltraLightBrush" Color="{StaticResource PrimaryUltraLightColor}"/>
+
+    <!-- ===== CORES DE AÇÃO ===== -->
+    <Color x:Key="SuccessColor">#16A34A</Color>
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}"/>
+
+    <Color x:Key="SuccessLightColor">#DCFCE7</Color>
+    <SolidColorBrush x:Key="SuccessLightBrush" Color="{StaticResource SuccessLightColor}"/>
+
+    <Color x:Key="DangerColor">#DC2626</Color>
+    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}"/>
+
+    <Color x:Key="DangerLightColor">#FEE2E2</Color>
+    <SolidColorBrush x:Key="DangerLightBrush" Color="{StaticResource DangerLightColor}"/>
+
+    <Color x:Key="WarningColor">#D97706</Color>
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
+
+    <Color x:Key="WarningLightColor">#FEF3C7</Color>
+    <SolidColorBrush x:Key="WarningLightBrush" Color="{StaticResource WarningLightColor}"/>
+
+    <Color x:Key="InfoColor">#0284C7</Color>
+    <SolidColorBrush x:Key="InfoBrush" Color="{StaticResource InfoColor}"/>
+
+    <Color x:Key="InfoLightColor">#E0F2FE</Color>
+    <SolidColorBrush x:Key="InfoLightBrush" Color="{StaticResource InfoLightColor}"/>
+
+    <!-- ===== TONS NEUTROS ===== -->
+    <Color x:Key="BackgroundColor">#F8FAFC</Color>
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}"/>
+
+    <Color x:Key="SurfaceColor">#FFFFFF</Color>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}"/>
+
+    <Color x:Key="BorderColor">#CBD5E1</Color>
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+
+    <Color x:Key="BorderLightColor">#E2E8F0</Color>
+    <SolidColorBrush x:Key="BorderLightBrush" Color="{StaticResource BorderLightColor}"/>
+
+    <!-- ===== TEXTOS ===== -->
+    <!-- Texto escuro - máximo contraste para quem tem dificuldade de visão -->
+    <Color x:Key="TextPrimaryColor">#0F172A</Color>
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}"/>
+
+    <Color x:Key="TextSecondaryColor">#334155</Color>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}"/>
+
+    <Color x:Key="TextMutedColor">#64748B</Color>
+    <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMutedColor}"/>
+
+    <!-- Texto branco para botões escuros -->
+    <SolidColorBrush x:Key="TextWhiteBrush" Color="White"/>
+
+    <!-- ===== SIDEBAR ===== -->
+    <Color x:Key="SidebarColor">#0F172A</Color>
+    <SolidColorBrush x:Key="SidebarBrush" Color="{StaticResource SidebarColor}"/>
+
+    <Color x:Key="SidebarHoverColor">#1E293B</Color>
+    <SolidColorBrush x:Key="SidebarHoverBrush" Color="{StaticResource SidebarHoverColor}"/>
+
+    <Color x:Key="SidebarActiveColor">#2563EB</Color>
+    <SolidColorBrush x:Key="SidebarActiveBrush" Color="{StaticResource SidebarActiveColor}"/>
+
+    <Color x:Key="SidebarTextColor">#94A3B8</Color>
+    <SolidColorBrush x:Key="SidebarTextBrush" Color="{StaticResource SidebarTextColor}"/>
+
+    <Color x:Key="SidebarTextActiveColor">#FFFFFF</Color>
+    <SolidColorBrush x:Key="SidebarTextActiveBrush" Color="{StaticResource SidebarTextActiveColor}"/>
+
+</ResourceDictionary>
